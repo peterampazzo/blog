@@ -8,12 +8,10 @@ export default defineConfig({
       titleField: "title",
       schema: z.object({
         title: fields.text(),
-        eyebrow: fields.text(),
         headline: fields.text(),
         intro: fields.textarea(),
         location: fields.text(),
         aside: fields.textarea(),
-        note: fields.textarea(),
       }),
     }),
     projects: defineCollection({

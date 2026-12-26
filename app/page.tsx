@@ -16,10 +16,10 @@ export default async function Home() {
     <div className="relative z-10 isolate min-h-screen">
       <div aria-hidden="true" className="scroll-radiance" />
       <Header />
-      <main className="relative z-10 mx-auto max-w-5xl px-6 pb-12 pt-14">
+      <main className="relative z-10 mx-auto max-w-2xl px-6 pb-12 pt-14">
         <PersonalHomepage copy={homepage.data} projects={projects} />
       </main>
-      <div className="relative z-10 mx-auto max-w-5xl px-6">
+      <div className="relative z-10 mx-auto max-w-2xl px-6">
         <Footer />
       </div>
     </div>
