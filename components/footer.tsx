@@ -1,29 +1,12 @@
+import Link from "next/link"
+
 export function Footer() {
   return (
-    <footer className="border-t border-border/40 py-8">
-      <div className="flex flex-col items-center justify-between gap-4 text-sm text-muted-foreground sm:flex-row">
-        <p>&copy; {new Date().getFullYear()} Pietro Rampazzo</p>
-        <p>
-          Built with{" "}
-          <a
-            href="https://nextjs.org"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline underline-offset-4 transition-colors hover:text-foreground"
-          >
-            Next.js
-          </a>{" "}
-          &{" "}
-          <a
-            href="https://tailwindcss.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline underline-offset-4 transition-colors hover:text-foreground"
-          >
-            Tailwind
-          </a>
-        </p>
-      </div>
+    <footer className="flex flex-col items-start justify-between gap-4 border-t border-border py-8 text-sm text-muted-foreground sm:flex-row sm:items-center">
+      <p>Made on the internet, from Copenhagen. © {new Date().getFullYear()} Pietro Rampazzo</p>
+      <Link href="/posts" className="transition-colors hover:text-foreground">
+        Older notes
+      </Link>
     </footer>
   )
 }

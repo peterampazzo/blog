@@ -1,70 +1,28 @@
-"use client"
-
-import { useState } from "react"
 import Link from "next/link"
-import { Menu, X } from "lucide-react"
-import { ThemeToggle } from "@/components/theme-toggle"
 
 const navLinks = [
-  { href: "#about", label: "About" },
-  { href: "#projects", label: "Projects" },
-  { href: "/posts", label: "Writing" },
+  { href: "#projects", label: "Things I make" },
+  { href: "#elsewhere", label: "Away from the screen" },
 ]
 
 export function Header() {
-  const [isOpen, setIsOpen] = useState(false)
-
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="mx-auto flex h-14 max-w-2xl items-center justify-between px-6">
-        <Link href="/" className="font-semibold tracking-tight bg-gradient-to-r from-foreground via-primary to-foreground bg-clip-text text-transparent bg-[length:200%_auto] animate-gradient">
-          Pietro Rampazzo
+    <header className="border-b border-border">
+      <div className="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-6 px-6 sm:px-8 md:px-12">
+        <Link href="/" className="font-medium tracking-tight text-foreground transition-colors hover:text-primary">
+          Pietro Rampazzo<span className="text-primary">.</span>
         </Link>
-
-        {/* Desktop nav */}
-        <nav className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Main navigation" className="flex items-center gap-5 text-sm">
           {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="relative px-3 py-2 text-sm text-muted-foreground transition-all hover:text-primary after:absolute after:bottom-0 after:left-3 after:right-3 after:h-0.5 after:origin-left after:scale-x-0 after:bg-primary after:transition-transform hover:after:scale-x-100"
-            >
+            <a key={link.href} href={link.href} className="hidden text-muted-foreground transition-colors hover:text-foreground sm:inline">
               {link.label}
-            </Link>
+            </a>
           ))}
-          <ThemeToggle />
+          <a href="mailto:pietro@rampazzo.eu" className="border-b border-primary pb-0.5 font-medium text-foreground transition-colors hover:text-primary">
+            Get in touch
+          </a>
         </nav>
-
-        {/* Mobile nav toggle */}
-        <div className="flex items-center gap-2 md:hidden">
-          <ThemeToggle />
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="p-2 text-muted-foreground transition-colors hover:text-foreground"
-            aria-label="Toggle menu"
-          >
-            {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
-        </div>
       </div>
-
-      {/* Mobile menu */}
-      {isOpen && (
-        <div className="border-t border-border/40 bg-background md:hidden">
-          <nav className="mx-auto flex max-w-2xl flex-col px-6 py-4">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setIsOpen(false)}
-                className="py-3 text-sm text-muted-foreground transition-colors hover:text-foreground"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
-        </div>
-      )}
     </header>
   )
 }
