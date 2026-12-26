@@ -11,6 +11,7 @@ export default defineConfig({
         headline: fields.text(),
         intro: fields.textarea(),
         location: fields.text(),
+        workTitle: fields.text(),
         aside: fields.textarea(),
       }),
     }),

@@ -1,5 +1,6 @@
 import Image from "next/image"
 import { ArrowUpRight, Github, Linkedin, Mail, MapPin } from "lucide-react"
+import { PersonalTimeline } from "@/components/personal-timeline"
 import type { HomepageCopy, ProjectEntry } from "@/lib/cms"
 
 export function PersonalHomepage({
@@ -47,29 +48,10 @@ export function PersonalHomepage({
 
       <section id="projects" className="border-t border-border/40 py-10">
         <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
-          <h2 className="text-xl font-semibold tracking-tight">A few projects</h2>
+          <h2 className="text-xl font-semibold tracking-tight">A few ways I spend my time</h2>
           <p className="text-sm text-muted-foreground">{copy.aside}</p>
         </div>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          {projects.map((project) => (
-            <a
-              key={project.title}
-              href={project.data.url}
-              target="_blank"
-              rel="noreferrer"
-              className="group rounded-lg border border-border/50 bg-card/40 p-4 transition-colors hover:border-primary/30 hover:bg-primary/5"
-            >
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <p className="text-xs font-medium uppercase tracking-wide text-primary">{project.data.kind}</p>
-                  <h3 className="mt-1 font-medium tracking-tight group-hover:text-primary">{project.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{project.data.description}</p>
-                </div>
-                <ArrowUpRight aria-hidden="true" className="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" />
-              </div>
-            </a>
-          ))}
-        </div>
+        <PersonalTimeline workTitle={copy.workTitle} projects={projects} />
       </section>
 
       <section id="elsewhere" className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-border/40 py-8 text-sm">
