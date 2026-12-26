@@ -16,7 +16,7 @@ export function Header() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border/40 bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/70">
-      <div className="mx-auto flex h-14 max-w-2xl items-center justify-between px-6">
+      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-6">
         <Link href="/" className="animate-gradient bg-gradient-to-r from-foreground via-primary to-foreground bg-clip-text font-semibold tracking-tight text-transparent">
           Pietro Rampazzo
         </Link>
@@ -44,7 +44,7 @@ export function Header() {
       </div>
       {isOpen && (
         <nav id="mobile-navigation" aria-label="Mobile navigation" className="border-t border-border/40 bg-background md:hidden">
-          <div className="mx-auto flex max-w-2xl flex-col px-6 py-3">
+          <div className="mx-auto flex max-w-5xl flex-col px-6 py-3">
             {navLinks.map((link) => (
               <a key={link.href} href={link.href} onClick={() => setIsOpen(false)} className="py-3 text-sm text-muted-foreground transition-colors hover:text-foreground">
                 {link.label}

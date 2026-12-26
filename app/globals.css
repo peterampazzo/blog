@@ -23,6 +23,7 @@
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
   --ring: oklch(0.708 0 0);
+  --radiance: oklch(0.78 0.14 205);
   --radius: 0.625rem;
 }
 
@@ -46,6 +47,7 @@
   --border: oklch(0.269 0 0);
   --input: oklch(0.269 0 0);
   --ring: oklch(0.439 0 0);
+  --radiance: oklch(0.78 0.14 205);
 }
 
 @theme inline {
@@ -87,6 +89,37 @@
 
   body {
     @apply bg-background text-foreground;
+    isolation: isolate;
+    background-attachment: fixed;
+  }
+
+}
+
+.scroll-radiance {
+  position: fixed;
+  z-index: 0;
+  top: -10vh;
+  right: -24vw;
+  width: min(120vw, 50rem);
+  aspect-ratio: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, color-mix(in oklab, var(--radiance) 42%, transparent), transparent 65%),
+    radial-gradient(circle, color-mix(in oklab, var(--primary) 30%, transparent), transparent 68%);
+  filter: blur(24px);
+  opacity: 0.8;
+  animation: scroll-radiance linear both;
+  animation-timeline: scroll(root);
+}
+
+@keyframes scroll-radiance {
+  from {
+    transform: translate3d(9vw, -8vh, 0);
+    opacity: 0.34;
+  }
+  to {
+    transform: translate3d(-28vw, 90vh, 0);
+    opacity: 0.76;
   }
 }
 
@@ -99,65 +132,9 @@
   }
 }
 
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-20px) rotate(3deg);
-  }
-}
-
-@keyframes pulse-soft {
-  0%, 100% {
-    opacity: 0.4;
-  }
-  50% {
-    opacity: 0.7;
-  }
-}
-
 .animate-gradient {
   background-size: 200% 200%;
   animation: gradient-shift 15s ease infinite;
-}
-
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-
-.animate-float-delayed {
-  animation: float 8s ease-in-out infinite;
-  animation-delay: -2s;
-}
-
-.animate-pulse-soft {
-  animation: pulse-soft 4s ease-in-out infinite;
-}
-
-.dot-pattern {
-  background-image: radial-gradient(circle, var(--primary) 1px, transparent 1px);
-  background-size: 24px 24px;
-  opacity: 0.15;
-}
-
-.dark .dot-pattern {
-  opacity: 0.1;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
 }
 
 .link-quiet {
@@ -173,6 +150,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .scroll-radiance {
+    animation: none;
+  }
+
   html {
     scroll-behavior: auto;
   }
