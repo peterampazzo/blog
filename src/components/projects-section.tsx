@@ -232,6 +232,7 @@ export function ProjectsSection() {
           <details
             key={project.title}
             className={`milestone group branch-${project.branch} rounded-lg border border-(--milestone-border) bg-muted/40 hover:border-primary hover:bg-primary/10 hover:shadow-sm open:border-primary open:bg-primary/10`}
+            onFocus={(event) => event.currentTarget.removeAttribute("data-reveal")}
             onToggle={(event) => {
               const isOpen = event.currentTarget.open;
               setOpen((current) => current.map((value, i) => (i === index ? isOpen : value)));
