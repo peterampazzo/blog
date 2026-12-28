@@ -19,7 +19,6 @@ updates:
       day: "monday"
     open-pull-requests-limit: 3
     groups:
-      actions-minor-and-patch:
-        update-types:
-          - "minor"
-          - "patch"
+      actions:
+        patterns:
+          - "*"

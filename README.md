@@ -1,9 +1,24 @@
-# my blog
+# peterampazzo.com
 
-Visit the actual site at [peterampazzo.com](https://peterampazzo.com)
+My personal website, live at [peterampazzo.com](https://peterampazzo.com).
 
+A single prerendered page built with TanStack Start, React and Tailwind CSS.
+
+## Development
+
+Needs Node 24 (`nvm use`) and pnpm.
+
+```sh
+pnpm install
+pnpm dev
 ```
-nvm i 22
-nvm use 22
-npm install
-```
+
+| Command          | What it does                 |
+| ---------------- | ---------------------------- |
+| `pnpm lint`      | ESLint and Prettier checks   |
+| `pnpm format`    | Format with Prettier         |
+| `pnpm typecheck` | TypeScript                   |
+| `pnpm test`      | Vitest                       |
+| `pnpm build`     | Static site in `dist/client` |
+
+CI runs lint, typecheck, tests and build on every pull request. Netlify deploys `master`.

@@ -1,14 +1,6 @@
 [build]
   command = "pnpm run build"
-  publish = "out"
-
-[functions]
-  directory = ".netlify/functions"
-
-[[redirects]]
-  from = "/_next/static/*"
-  to = "/:splat"
-  status = 200
+  publish = "dist/client"
 
 [[redirects]]
   from = "/about/*"
