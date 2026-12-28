@@ -81,14 +81,14 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "Personal website of Pietro Rampazzo. Software engineer passionate about data engineering, open source, and building great products.",
+          "Personal website of Pietro Rampazzo. Software engineer in Copenhagen, bridging the gap between software and data engineering.",
       },
       { name: "author", content: "Pietro Rampazzo" },
       { property: "og:title", content: "Pietro Rampazzo - Software Engineer" },
       {
         property: "og:description",
         content:
-          "Personal website of Pietro Rampazzo. Software engineer passionate about data engineering, open source, and building great products.",
+          "Personal website of Pietro Rampazzo. Software engineer in Copenhagen, bridging the gap between software and data engineering.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -70,17 +70,19 @@ export function AboutSection() {
           </p>
           <p>
             Currently on a data modernization journey at Nykredit Wealth &amp; Asset Management,
-            where I lead a team building resilient, cloud-first integrations that enable users to
-            consume and leverage data effectively. I&apos;m still hands-on, and an aficionado of
-            open-source tools like dbt and Airflow.
+            where I lead a team building the data platform behind our reporting. The idea is to hide
+            the complexity and keep it modular, so it&apos;s easier to migrate and to build new
+            things. I&apos;m still hands-on, and an aficionado of open-source tools like dbt and
+            Airflow.
           </p>
           <p>
-            Moving to Denmark has changed my habits. Since the country is flat, I&apos;ve traded
-            mountain hiking in the Dolomites for road cycling and running. When the weather
-            isn&apos;t ideal, I enjoy bouldering.
+            I moved to Denmark in 2020 to study at DTU, and it has changed my habits. Since the
+            country is flat, I&apos;ve traded mountain hiking in the Dolomites for road cycling and
+            running. In winter it&apos;s more bouldering, or a sauna with a dip in the Copenhagen
+            harbour.
           </p>
           <p>
-            Outside of work, I enjoy photography (occasionally publishing on{" "}
+            Outside of work, I enjoy photography and occasionally publish on{" "}
             <a
               href="https://unsplash.com/@peterampazzo"
               className="text-primary hover:underline"
@@ -89,7 +91,7 @@ export function AboutSection() {
             >
               Unsplash
             </a>
-            ) as well as turning hygge into ravioli by making homemade pasta for a good cause with{" "}
+            . I also volunteer with{" "}
             <a
               href="https://www.instagram.com/marediravioli/"
               className="text-primary hover:underline"
@@ -98,7 +100,7 @@ export function AboutSection() {
             >
               Mare di Ravioli
             </a>
-            .
+            , sharing an Italian passion for a good cause: making ravioli by hand.
           </p>
         </div>
       </div>
