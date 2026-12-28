@@ -23,4 +23,4 @@ pnpm dev
 
 CI runs lint, typecheck, tests and build on every pull request. Netlify deploys `main`.
 
-`pnpm build` also writes `dist/client/_headers`, which sets the security headers on Netlify.
+`pnpm build` also writes `dist/client/_headers`, which sets the Content-Security-Policy on Netlify. The other security headers are in `netlify.toml`.

@@ -20,13 +20,4 @@ const csp = [
   "frame-ancestors 'none'",
 ].join("; ");
 
-writeFileSync(
-  "dist/client/_headers",
-  `/*
-  Content-Security-Policy: ${csp}
-  X-Content-Type-Options: nosniff
-  X-Frame-Options: DENY
-  Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(), geolocation=(), microphone=()
-`,
-);
+writeFileSync("dist/client/_headers", `/*\n  Content-Security-Policy: ${csp}\n`);
