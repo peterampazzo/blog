@@ -113,8 +113,12 @@ const story: {
     description: (
       <>
         In March 2020, people in Veneto and Lombardy could only go for a walk within 200 metres of
-        home. But how far is that, really? I made a simple map that draws the circle around you. It
-        ended up in{" "}
+        home. But how far is that, really? I made a simple map that draws the circle around you. My
+        university,{" "}
+        <ArticleLink href="https://www.unive.it/pag/14024/?tx_news_pi1[news]=8760&cHash=ff9e0265f00124248397a6e2b9340aae">
+          Ca&apos; Foscari
+        </ArticleLink>
+        , wrote about it, and so did{" "}
         <ArticleLink href="https://www.ilgazzettino.it/nordest/venezia/coronavirus_mappa_200_metri_da_casa_calcola-5141783.html">
           Il Gazzettino
         </ArticleLink>
