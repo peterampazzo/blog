@@ -69,8 +69,10 @@ export function AboutSection() {
             <span className="font-semibold">data engineering</span>.
           </p>
           <p>
-            Currently on a data modernization journey where I build resilient, cloud-first
-            integrations that enable users to consume and leverage data effectively.
+            Currently on a data modernization journey at Nykredit Wealth &amp; Asset Management,
+            where I lead a team building resilient, cloud-first integrations that enable users to
+            consume and leverage data effectively. I&apos;m still hands-on, and an aficionado of
+            open-source tools like dbt and Airflow.
           </p>
           <p>
             Moving to Denmark has changed my habits. Since the country is flat, I&apos;ve traded
