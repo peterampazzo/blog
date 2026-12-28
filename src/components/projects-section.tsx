@@ -1,5 +1,5 @@
 import { ArrowUpRight, Plus } from "lucide-react";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 
 import { buildStoryGraph, type StoryGraph } from "@/lib/story-graph";
@@ -12,11 +12,24 @@ const branchLabels: Record<Branch, string> = {
   side: "Side projects",
 };
 
+function ArticleLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="text-primary hover:underline"
+    >
+      {children}
+    </a>
+  );
+}
+
 const story: {
   title: string;
   branch: Branch;
   subtitle: string;
-  description: string;
+  description: ReactNode;
   link: string;
 }[] = [
   {
@@ -55,8 +68,18 @@ const story: {
     title: "App Reviews Scraper",
     branch: "work",
     subtitle: "What people say about the apps they use.",
-    description:
-      "App reviews say a lot about how people experience the apps they use, but they're hard to study one page at a time. This Python tool collects them from the App Store and Google Play for academic research. The work has been cited by BBC News and The Times.",
+    description: (
+      <>
+        App reviews say a lot about how people experience the apps they use, but they&apos;re hard
+        to study one page at a time. This Python tool collects them from the App Store and Google
+        Play for academic research. The work has been cited by{" "}
+        <ArticleLink href="https://www.bbc.co.uk/programmes/w3ct73rf">BBC News</ArticleLink> and{" "}
+        <ArticleLink href="https://www.thetimes.com/life-style/health-fitness/article/menstrual-cycle-app-track-women-mr7nqnsbn">
+          The Times
+        </ArticleLink>
+        .
+      </>
+    ),
     link: "https://github.com/peterampazzo/app-reviews-scraper",
   },
   {
@@ -87,8 +110,25 @@ const story: {
     title: "200 Metri da Casa",
     branch: "community",
     subtitle: "How far is 200 metres from home?",
-    description:
-      "In March 2020, people in Veneto and Lombardy could only go for a walk within 200 metres of home. But how far is that, really? I made a simple map that draws the circle around you. It ended up in Il Gazzettino, Corriere dello Sport and Runner's World Italy.",
+    description: (
+      <>
+        In March 2020, people in Veneto and Lombardy could only go for a walk within 200 metres of
+        home. But how far is that, really? I made a simple map that draws the circle around you. It
+        ended up in{" "}
+        <ArticleLink href="https://www.ilgazzettino.it/nordest/venezia/coronavirus_mappa_200_metri_da_casa_calcola-5141783.html">
+          Il Gazzettino
+        </ArticleLink>
+        ,{" "}
+        <ArticleLink href="https://www.corrieredellosport.it/news/altri-sport/running/2020/04/09-68714327/restrizioni_nasce_la_app_per_rimanere_nei_200_metri_da_casa_">
+          Corriere dello Sport
+        </ArticleLink>{" "}
+        and{" "}
+        <ArticleLink href="https://www.runnersworld.com/it/news/a9250/coronavirus-come-misurare-la-distanza-dei-200-metri-da-casa/">
+          Runner&apos;s World Italy
+        </ArticleLink>
+        .
+      </>
+    ),
     link: "https://github.com/peterampazzo/200-metri-da-casa",
   },
 ];
