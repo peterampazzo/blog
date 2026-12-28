@@ -64,17 +64,25 @@ export function AboutSection() {
             <span className="text-4xl leading-none">👋</span>
           </p>
           <p>
-            I work where <span className="font-semibold">software</span> and{" "}
-            <span className="font-semibold">data</span> meet, building tools and connections that
-            make data useful.
+            I am a Software Engineer based in Copenhagen. My work focuses on bridging the gap
+            between <span className="font-semibold">software engineering</span> and{" "}
+            <span className="font-semibold">data engineering</span>.
           </p>
           <p>
-            Moving to Denmark has changed my habits. Since the country is flat, I&apos;ve traded
-            mountain hiking in the Dolomites for road cycling and running. When the weather
-            isn&apos;t ideal, I enjoy bouldering or a game of padel.
+            Currently on a data modernization journey at Nykredit Wealth &amp; Asset Management,
+            where I lead a team building the data platform behind our reporting. The idea is to hide
+            the complexity and keep it modular, so it&apos;s easier to migrate and to build new
+            things. I&apos;m still hands-on, and an aficionado of open-source tools like dbt and
+            Airflow.
           </p>
           <p>
-            Outside of work, I enjoy photography and occasionally share my photos on{" "}
+            I moved to Denmark in 2020 to study at DTU, and it has changed my habits. Since the
+            country is flat, I&apos;ve traded mountain hiking in the Dolomites for road cycling and
+            running. In winter it&apos;s more bouldering, or a sauna with a dip in the Copenhagen
+            harbour.
+          </p>
+          <p>
+            Outside of work, I enjoy photography and occasionally publish on{" "}
             <a
               href="https://unsplash.com/@peterampazzo"
               className="text-primary hover:underline"
@@ -83,7 +91,16 @@ export function AboutSection() {
             >
               Unsplash
             </a>
-            .
+            . I also volunteer with{" "}
+            <a
+              href="https://www.instagram.com/marediravioli/"
+              className="text-primary hover:underline"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Mare di Ravioli
+            </a>
+            , sharing an Italian passion for a good cause: making ravioli by hand.
           </p>
         </div>
       </div>

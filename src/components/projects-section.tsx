@@ -1,5 +1,5 @@
 import { ArrowUpRight, Plus } from "lucide-react";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 
 import { buildStoryGraph, type StoryGraph } from "@/lib/story-graph";
@@ -12,74 +12,127 @@ const branchLabels: Record<Branch, string> = {
   side: "Side projects",
 };
 
+function ArticleLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="text-primary hover:underline"
+    >
+      {children}
+    </a>
+  );
+}
+
 const story: {
   title: string;
   branch: Branch;
   subtitle: string;
-  description: string;
+  description: ReactNode;
   link: string;
 }[] = [
   {
-    title: "A little hygge",
+    title: "Hygge i København",
     branch: "side",
-    subtitle: "A small corner of life in Denmark.",
-    description: "A little more of my Danish everyday life, over on hygge.peterampazzo.com.",
+    subtitle: "My Copenhagen guide for friends and family.",
+    description:
+      "When friends and family come to visit, they all ask me where to go. This started as a note I kept sharing, with places and tips I've collected over time. I had fun turning it into something more interactive and easier to share, with a bit of AI help.",
     link: "https://hygge.peterampazzo.com",
   },
   {
     title: "Ordsamling",
     branch: "side",
-    subtitle: "Finding the words, one Danish day at a time.",
+    subtitle: "A pocket notebook for my Danish.",
     description:
-      "An AI-native development experiment: a Danish learning app built to capture and practice new words. It features an interactive Quiz system and a decoupled Google Sheets API backend.",
+      "I remember things best by writing them down, but paper is hard to carry everywhere. Apps like Duolingo often didn't match the words I met at school or in daily life, so I built my own notebook. I add new words, keep track of the grammar, and quiz myself on the ones I keep forgetting.",
     link: "https://ordsamling.pages.dev/",
   },
   {
     title: "Mare di Ravioli",
     branch: "community",
-    subtitle: "Homemade pasta for a good cause.",
+    subtitle: "Saving the oceans, one raviolo at a time.",
     description:
-      "Turning hygge into ravioli: making homemade pasta and bringing people together for a good cause.",
+      "Making ravioli is an Italian passion, and here it's also a way to volunteer. We get together in Copenhagen to roll, fill and seal each one by hand, and all proceeds go to ocean conservation. It's my favourite way of turning hygge into ravioli.",
     link: "https://www.instagram.com/marediravioli/",
   },
   {
     title: "Living in Denmark",
     branch: "community",
-    subtitle: "Sharing what makes settling in a little easier.",
+    subtitle: "The links I wish I'd had when I moved.",
     description:
-      "A curated open-source repository of essential resources for expats. Features practical guides on housing, documentation, and local integration.",
+      "My main struggle here was finding a place to live, and this list grew out of that search. I kept adding what I found useful along the way: taxes, transport, events, learning Danish. I still share it with anyone who has just arrived, and it's open source.",
     link: "https://github.com/peterampazzo/living-in-denmark",
+  },
+  {
+    title: "App Reviews Scraper",
+    branch: "work",
+    subtitle: "What people say about the apps they use.",
+    description: (
+      <>
+        App reviews say a lot about how people experience the apps they use, but they&apos;re hard
+        to study one page at a time. This Python tool collects them from the App Store and Google
+        Play for academic research. The work has been cited by{" "}
+        <ArticleLink href="https://www.bbc.co.uk/programmes/w3ct73rf">BBC News</ArticleLink> and{" "}
+        <ArticleLink href="https://www.thetimes.com/life-style/health-fitness/article/menstrual-cycle-app-track-women-mr7nqnsbn">
+          The Times
+        </ArticleLink>
+        .
+      </>
+    ),
+    link: "https://github.com/peterampazzo/app-reviews-scraper",
   },
   {
     title: "OpenStreetMap POIs",
     branch: "work",
-    subtitle: "A small tool for exploring places through data.",
+    subtitle: "What's around when a bike ride starts or ends?",
     description:
-      "A Python package designed to automate the retrieval of Points of Interest. Utilizes OverPy and GeoPandas to query the OSM API within specific polygons.",
+      "While studying where bike rides start and end, I wanted to know what was around each pickup and drop-off: a station, a school, a bar? I wrote this Python package to get the points of interest for any area from OpenStreetMap.",
     link: "https://github.com/peterampazzo/osm-poi",
   },
   {
     title: "Movi by Mobike",
     branch: "work",
-    subtitle: "Making sense of how a city moves.",
+    subtitle: "Who rides shared bikes in Padova, and when.",
     description:
-      "A data science study analyzing urban mobility patterns in Padova. Leverages descriptive and cluster analysis to optimize bike-sharing fleet distribution.",
+      "Every shared bike ride leaves a trace: where it started, where it ended and how long it took. I used anonymised trips from Padova to understand who the active users were, and how much rain and temperature changed their habits.",
     link: "https://osf.io/preprints/socarxiv/bd8p4",
   },
   {
     title: "VirtualDojo",
     branch: "community",
-    subtitle: "Keeping young minds connected and curious.",
+    subtitle: "Keeping our CoderDojo going from home.",
     description:
-      "A custom dashboard for CoderDojo Padova to facilitate online learning. Integrates the Jitsi Meet API to manage multiple virtual classrooms in one place.",
+      "When COVID restrictions in Italy stopped us from meeting in person, we wanted to keep going from home. Together with other CoderDojo mentors, we built one place for the whole session: video rooms on Jitsi Meet, shared documents, and an easy way for mentors to move kids between rooms.",
     link: "https://github.com/virtualdojo/virtualdojo-rooms",
   },
   {
     title: "200 Metri da Casa",
     branch: "community",
-    subtitle: "Helping people find their way during lockdown.",
-    description:
-      "A viral interactive map helping citizens visualize lockdown radius restrictions. Built with Leaflet.js and featured in major national news outlets.",
+    subtitle: "How far is 200 metres from home?",
+    description: (
+      <>
+        In March 2020, people in Veneto and Lombardy could only go for a walk within 200 metres of
+        home. But how far is that, really? I made a simple map that draws the circle around you. My
+        university,{" "}
+        <ArticleLink href="https://www.unive.it/pag/14024/?tx_news_pi1[news]=8760&cHash=ff9e0265f00124248397a6e2b9340aae">
+          Ca&apos; Foscari
+        </ArticleLink>
+        , wrote about it, and so did{" "}
+        <ArticleLink href="https://www.ilgazzettino.it/nordest/venezia/coronavirus_mappa_200_metri_da_casa_calcola-5141783.html">
+          Il Gazzettino
+        </ArticleLink>
+        ,{" "}
+        <ArticleLink href="https://www.corrieredellosport.it/news/altri-sport/running/2020/04/09-68714327/restrizioni_nasce_la_app_per_rimanere_nei_200_metri_da_casa_">
+          Corriere dello Sport
+        </ArticleLink>{" "}
+        and{" "}
+        <ArticleLink href="https://www.runnersworld.com/it/news/a9250/coronavirus-come-misurare-la-distanza-dei-200-metri-da-casa/">
+          Runner&apos;s World Italy
+        </ArticleLink>
+        .
+      </>
+    ),
     link: "https://github.com/peterampazzo/200-metri-da-casa",
   },
 ];

@@ -6,7 +6,7 @@ import { Footer } from "@/components/footer";
 
 const title = "Pietro Rampazzo - Software Engineer";
 const description =
-  "Personal website of Pietro Rampazzo. Software engineer passionate about data engineering, open source, and building great products.";
+  "Personal website of Pietro Rampazzo. Software engineer in Copenhagen, bridging the gap between software and data engineering.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
