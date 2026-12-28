@@ -12,7 +12,6 @@ import type { ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { ThemeProvider } from "@/components/theme-provider";
 import { ThemeColorUpdater } from "@/components/theme-color-updater";
-import { Analytics } from "@vercel/analytics/react";
 
 function NotFoundComponent() {
   return (
@@ -101,16 +100,6 @@ export const Route = createRootRoute({
       { rel: "icon", href: "/favicon.ico", sizes: "32x32" },
       { rel: "icon", href: "/icon.svg", type: "image/svg+xml" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap",
-      },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Caveat+Brush&display=swap",
-      },
     ],
   }),
   shellComponent: RootShell,
@@ -135,12 +124,9 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   return (
-    <>
-      <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-        <ThemeColorUpdater />
-        <Outlet />
-      </ThemeProvider>
-      <Analytics />
-    </>
+    <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+      <ThemeColorUpdater />
+      <Outlet />
+    </ThemeProvider>
   );
 }
