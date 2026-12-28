@@ -1,6 +1,8 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "@fontsource-variable/inter";
+@import "@fontsource/caveat-brush";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -76,7 +78,7 @@
 }
 
 @theme inline {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --font-greeting: "Caveat Brush", cursive;
   --font-mono: "Geist Mono", "Geist Mono Fallback";
   --color-background: var(--background);

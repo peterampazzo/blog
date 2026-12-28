@@ -21,4 +21,6 @@ pnpm dev
 | `pnpm test`      | Vitest                       |
 | `pnpm build`     | Static site in `dist/client` |
 
-CI runs lint, typecheck, tests and build on every pull request. Netlify deploys `master`.
+CI runs lint, typecheck, tests and build on every pull request. Netlify deploys `main`.
+
+`pnpm build` also writes `dist/client/_headers`, which sets the security headers on Netlify.
